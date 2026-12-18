@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191512">
+<title>銅鑼タイマー Webデモ</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <span class="title">銅鑼</span>
+  <span class="grow"></span>
+  <span class="pill">Webデモ</span>
+</header>
+
+<div class="holder" id="holder">
+  <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+  <button class="gong" id="gong" type="button" aria-label="音を試す"><b>鳴</b></button>
+</div>
+
+<div class="count" id="remaining">00:00</div>
+<div class="state" id="status">待機中</div>
+
+<main class="panel">
+  <div class="picker">
+    <div class="pick"><label for="minutes">ふん</label><select id="minutes"></select></div>
+    <span class="unit">分</span>
+    <div class="pick"><label for="seconds">びょう</label><select id="seconds"></select></div>
+    <span class="unit">秒</span>
+  </div>
+  <div class="presets">
+    <button type="button" data-seconds="10">10秒</button>
+    <button type="button" data-seconds="60">1分</button>
+    <button type="button" data-seconds="180">3分</button>
+    <button type="button" data-seconds="300">5分</button>
+  </div>
+  <div class="actions">
+    <button class="btn start" id="startButton" type="button">START</button>
+    <button class="btn cancel" id="cancelButton" type="button" disabled>取消</button>
+  </div>
+  <p class="note">このデモはブラウザの中だけで動きます。実機の銅鑼は鳴りません。</p>
+  <p class="note">元プロジェクト：<a href="https://github.com/skmt0331/iotdora">skmt0331/iotdora</a></p>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>
