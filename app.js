@@ -47,11 +47,14 @@ function tick() {
   if (remainMs <= 0) {
     stopTimer();
     remainingDisplay.textContent = "00:00";
+    remainingDisplay.classList.remove("warn");
     statusDisplay.textContent = "時間です";
     ring();
     return;
   }
-  remainingDisplay.textContent = formatTime(Math.ceil(remainMs / 1000));
+  const remainSec = Math.ceil(remainMs / 1000);
+  remainingDisplay.textContent = formatTime(remainSec);
+  remainingDisplay.classList.toggle("warn", remainSec <= 10);
 }
 
 function startTimer() {
@@ -77,6 +80,7 @@ function stopTimer() {
 function cancelTimer() {
   stopTimer();
   remainingDisplay.textContent = "00:00";
+  remainingDisplay.classList.remove("warn");
   statusDisplay.textContent = "取消しました";
 }
 
@@ -127,23 +131,15 @@ function playGong() {
 
 function ring() {
   playGong();
-  holder.classList.remove("ringing");
+  holder.classList.remove("hit");
   void holder.offsetWidth;
-  holder.classList.add("ringing");
+  holder.classList.add("hit");
   if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
 }
 
 startButton.addEventListener("click", startTimer);
 cancelButton.addEventListener("click", cancelTimer);
 gongButton.addEventListener("click", ring);
-document.querySelectorAll(".presets button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const total = Number(button.dataset.seconds);
-    minutesSelect.value = Math.floor(total / 60);
-    secondsSelect.value = total % 60;
-    remainingDisplay.textContent = formatTime(total);
-    statusDisplay.textContent = "待機中";
-  });
 });
 
 buildSelects();
